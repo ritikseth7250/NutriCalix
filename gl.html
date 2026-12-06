@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glycemic Load Lens - NutriCalix</title>
+  <meta name="description" content="NutriCalix Glycemic Load Lens - Live glycemic load for every meal you logged today, plus one-tap low-GL swaps for Indian foods.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link active">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Glycemic Load Lens</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Not just GI — the glycemic load of what you actually ate today, with a one-tap low-GL swap for every high-GL meal.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        Bands: <strong style="color: #10b981;">Low ≤ 10</strong> · <strong style="color: #f59e0b;">Medium 11–19</strong> · <strong style="color: #f43f5e;">High ≥ 20</strong>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">How it works:</strong>
+      <span style="color: #94a3b8;"> GL = (GI × available carbs in grams) ÷ 100. GI alone ignores portion size — a small serving of a high-GI food can still be low-GL. GI values are typical published values for Indian foods and vary by variety, ripeness and cooking method, so GL here is an estimate from your logged carbs. This is informational only, not medical advice — if you have diabetes, consult a doctor.</span>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <h3 style="font-size: 1.1rem;">Live GL — from today's logged meals</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="nxGlRefreshBtn">Refresh from today's log</button>
+      </div>
+      <div class="nx-thali-items" id="nxGlLive" style="margin-top: 1rem;"></div>
+      <p id="nxGlSummary" style="margin-top: 1rem; font-size: 0.9rem;"></p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8;">Meals are matched to the GI table by name. <a href="scan.html#dashboard" style="color: #6ee7b7; text-decoration: underline;">Log a meal on the dashboard</a> to see its GL here.</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Check any food</h3>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Pick a food to see its GI, carbs and GL per serving — and its lower-GL swap, if it has one.</p>
+      <div class="nx-lookup-row">
+        <select id="nxGlLookup" class="nx-select" aria-label="Pick a food"></select>
+      </div>
+      <div id="nxGlLookupOut" style="margin-top: 1rem;"></div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 4rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Indian GI / GL table</h3>
+      <div style="overflow-x: auto;">
+        <table class="meals-table">
+          <thead>
+            <tr>
+              <th>Food</th>
+              <th>Serving</th>
+              <th>GI</th>
+              <th>Carbs</th>
+              <th>GL</th>
+            </tr>
+          </thead>
+          <tbody id="nxGlTableBody"></tbody>
+        </table>
+      </div>
+      <p class="nx-thali-note" style="margin-top: 1rem;">GI values are typical published values (Indian food GI tables) and vary by variety, ripeness and cooking. GL = GI × carbs ÷ 100 per serving.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/gl.js"></script>
+</body>
+</html>

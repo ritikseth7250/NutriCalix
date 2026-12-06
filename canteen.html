@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canteen Dashboard - NutriCalix</title>
+  <meta name="description" content="NutriCalix Canteen Dashboard - Today's canteen menu ranked by health score, the cheapest high-protein pick, and student ratings per item.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link active">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Canteen Dashboard</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Aaj canteen me kya hai? Today's canteen menu ranked by health score, the cheapest high-protein pick, and student ratings per item.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        Daily Target Goal: <strong style="color: #f8fafc;">2,200 kcal / 120g Protein</strong>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">Demo menu — not the real BCET canteen menu.</strong>
+      <span style="color: #94a3b8;"> The real canteen menu was not available to the app, so this page uses a sample menu for the demo. A live version would need the canteen's daily menu feed. Health scores are computed in the app from each item's macros (55 + protein share of calories × 35 − fat share × 15, +8 for whole food, −8 for fried, clamped 5-98) — not lab values. All macros are typical per-serving estimates. Nothing here is medical advice.</span>
+    </div>
+
+    <div class="glass-card nx-gap-box" id="nxBestPick" style="margin-bottom: 1.5rem;"></div>
+
+    <div class="nx-lookup-row" style="margin-bottom: 1.25rem; align-items: center;">
+      <label for="nxCanteenSort" style="font-size: 0.9rem; color: #94a3b8;">Sort menu by</label>
+      <select id="nxCanteenSort" class="nx-select" style="flex: 0 1 240px;">
+        <option value="score">Health score (best first)</option>
+        <option value="price">Price (cheapest first)</option>
+        <option value="protein">Protein (highest first)</option>
+        <option value="rating">Student rating (best first)</option>
+      </select>
+    </div>
+
+    <div id="nxCanteenMenu" style="margin-bottom: 4rem;"></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/canteen.js"></script>
+</body>
+</html>

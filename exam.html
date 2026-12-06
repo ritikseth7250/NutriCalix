@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Mode - NutriCalix</title>
+  <meta name="description" content="NutriCalix Exam Mode - A 7/14-day exam plan: brain-food timing before a 3-hour paper, sleep windows, stress-eating guardrails, and exam-day breakfast presets.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link active">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Exam Mode</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Exam ke dinon ka khana aur neend, ek plan me — brain-food timing before a 3-hour paper, sleep windows, and stress-eating guardrails.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        General guidance only: <strong style="color: #f8fafc;">not medical advice</strong>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">Rule-based plan, not a doctor's prescription.</strong>
+      <span style="color: #94a3b8;"> This plan rotates through build, taper and day-before phases from general nutrition and sleep guidance. It does not diagnose or treat anything. If you have a medical condition, follow your doctor's advice, not this page.</span>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Your exam</h3>
+      <div class="nx-lookup-row">
+        <div style="flex: 1 1 200px;">
+          <label for="nxExamDate" style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 0.35rem;">Exam date</label>
+          <input type="date" id="nxExamDate" class="nx-select" style="width: 100%;">
+        </div>
+        <div style="flex: 1 1 160px;">
+          <label for="nxExamLength" style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 0.35rem;">Plan length</label>
+          <select id="nxExamLength" class="nx-select" style="width: 100%;">
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+          </select>
+        </div>
+        <div style="flex: 1 1 160px;">
+          <label for="nxExamTime" style="font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 0.35rem;">Paper time</label>
+          <select id="nxExamTime" class="nx-select" style="width: 100%;">
+            <option value="morning 10 AM">Morning (10 AM)</option>
+            <option value="afternoon 2 PM">Afternoon (2 PM)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" id="nxGeneratePlanBtn">
+          <span>Generate my plan</span>
+        </button>
+      </div>
+      <p id="nxExamNote" style="font-size: 0.9rem; color: #94a3b8; margin: 0.75rem 0 0 0;"></p>
+    </div>
+
+    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Exam-day breakfast — pick one</h2>
+    <p style="font-size: 0.9rem; color: #94a3b8; margin-top: -0.5rem; margin-bottom: 1rem;">Eat it 2-2.5 hours before the paper starts. All three are light, familiar and steady for 3 hours.</p>
+    <div id="nxExamPresets" class="nx-preset-grid" style="margin-bottom: 1.5rem;"></div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Brain-food timing on paper day</h3>
+      <div class="nx-exam-lines">
+        <p class="nx-exam-line"><strong>3 hrs before:</strong> full breakfast (your preset above) — protein + slow carbs.</p>
+        <p class="nx-exam-line"><strong>1 hr before:</strong> a banana + a glass of water. Nothing heavy now.</p>
+        <p class="nx-exam-line"><strong>During the paper:</strong> water bottle on the desk. Sip, don't gulp.</p>
+        <p class="nx-exam-line"><strong>After the paper:</strong> a proper protein + carbs lunch (dal, rice, roti, paneer/chicken). Then a 20-minute walk, not a nap.</p>
+      </div>
+    </div>
+
+    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Your day-by-day plan</h2>
+    <div id="nxExamPlan" style="margin-bottom: 1.5rem;"></div>
+
+    <div class="glass-card" style="margin-bottom: 4rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Stress-eating guardrails</h3>
+      <div class="nx-exam-lines">
+        <p class="nx-exam-line"><strong>11 PM sugar craving?</strong> Fruit + peanuts, not Maggi. Sugar at midnight = a crash at 9 AM in the exam hall.</p>
+        <p class="nx-exam-line"><strong>One treat a day is fine.</strong> Plan it (one samosa, one cold drink) instead of binging it at 1 AM. A planned treat is not a failure.</p>
+        <p class="nx-exam-line"><strong>Never skip breakfast on paper day.</strong> An empty stomach drops focus by the second hour.</p>
+        <p class="nx-exam-line"><strong>Water, not energy drinks.</strong> Energy drinks spike you, then drop you mid-paper.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel No-Cook Recipes - NutriCalix</title>
+  <meta name="description" content="NutriCalix Hostel No-Cook Recipes - Kettle and microwave-only recipes from 5 ingredients or fewer, with macros and cost. No stove, no kitchen.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link active">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Hostel No-Cook Recipes</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">No stove, no kitchen, no problem — kettle and microwave-only recipes from 5 ingredients or fewer, each with macros and cost.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        Every recipe: <strong style="color: #f8fafc;">≤ 5 ingredients</strong>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">Estimates, not lab values.</strong>
+      <span style="color: #94a3b8;"> All macros and prices are typical per-serving estimates. "Kettle" recipes use a basic electric kettle (boiling water / a hot base) — follow your hostel's rules on electrical appliances, and never leave a kettle or microwave unattended. Nothing here is medical advice.</span>
+    </div>
+
+    <div class="sample-selector-wrap">
+      <div class="sample-selector-title">
+        <span>🍳 Filter by equipment</span>
+        <span style="font-size: 0.75rem; color: #38bdf8;">Plus budget and protein filters</span>
+      </div>
+      <div class="sample-chips">
+        <button type="button" class="sample-chip nx-hostel-chip active" data-equip="all">All recipes</button>
+        <button type="button" class="sample-chip nx-hostel-chip" data-equip="none">No equipment</button>
+        <button type="button" class="sample-chip nx-hostel-chip" data-equip="kettle">Kettle only</button>
+        <button type="button" class="sample-chip nx-hostel-chip" data-equip="microwave">Microwave only</button>
+      </div>
+      <div class="nx-lookup-row" style="margin-top: 1rem;">
+        <select id="nxHostelCost" class="nx-select" style="flex: 0 1 200px;">
+          <option value="any">Any budget</option>
+          <option value="20">Under ₹20</option>
+          <option value="30">Under ₹30</option>
+        </select>
+        <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #cbd5e1;">
+          <input type="checkbox" id="nxHostelProtein" class="nx-thali-check" style="margin: 0;">
+          High protein only (12g+)
+        </label>
+      </div>
+    </div>
+
+    <p id="nxHostelCount" style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;"></p>
+
+    <div id="nxHostelList" style="margin-bottom: 4rem;"></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/hostel.js"></script>
+</body>
+</html>

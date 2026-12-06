@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Day Planner - NutriCalix</title>
+  <meta name="description" content="NutriCalix Budget Day Planner - Your day's protein costed in rupees. A 100 g protein plan under Rs.150 from cheap Indian protein sources.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link active">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Budget Day Planner</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Your day's protein, costed in rupees. The cheapest protein in India is not paneer or chicken — it is soya, dal and chana. Here is the proof, and a full day's plan.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        Goal: <strong style="color: #f8fafc;">100g protein under ₹150</strong>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">Prices are typical, not fixed.</strong>
+      <span style="color: #94a3b8;"> Prices are typical Dec 2026 retail prices (Durgapur / Kolkata market rates, in line with the KABO Indian Protein Cost Index 2026) and vary by city, shop and season. Protein values are typical IFCT 2017 values. Nothing here is medical advice.</span>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">100g protein under ₹150 — the plan</h3>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Six cheap items, spread across the day. Totals are computed live from the price table below.</p>
+      <div class="nx-thali-items" id="nxBudgetPlan"></div>
+      <p id="nxBudgetPlanSummary" style="margin-top: 1rem; font-size: 0.95rem; color: #6ee7b7;"></p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Swap and save</h3>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Same protein, very different price. Tap the button to see the swap.</p>
+      <div id="nxSwapOut"></div>
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary btn-sm" id="nxSwapBtn">Swap paneer → soya</button>
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">What your logged protein costs today</h3>
+      <p id="nxBudgetToday" style="font-size: 0.95rem;"></p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8;">Based on the protein you have logged today on the dashboard. <a href="scan.html#dashboard" style="color: #6ee7b7; text-decoration: underline;">Log a meal</a> to see this number move.</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 4rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Cheapest protein ranking — ₹ per gram of protein</h3>
+      <div style="overflow-x: auto;">
+        <table class="meals-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Food</th>
+              <th>Unit</th>
+              <th>Price</th>
+              <th>Protein</th>
+              <th>₹ / g protein</th>
+            </tr>
+          </thead>
+          <tbody id="nxBudgetTableBody"></tbody>
+        </table>
+      </div>
+      <p class="nx-thali-note" style="margin-top: 1rem;">Green = cheapest (under ₹0.70/g), amber = mid-range, red = priciest. Prices are typical Dec 2026 retail prices.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

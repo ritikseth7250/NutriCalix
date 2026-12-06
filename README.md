@@ -18,6 +18,12 @@ This is an ongoing project currently in development (final submission planned af
 - **Canteen Dashboard** (`canteen.html`): The canteen's own page - today's canteen menu ranked by a health score computed in the app from each item's macros (formula shown on the page), the cheapest high-protein pick highlighted (boiled eggs win), sort by health score / price / protein / rating, and student star ratings per item saved in localStorage. **The menu is clearly-labelled demo data** - the real BCET canteen menu was not available; a live version would need the canteen's daily menu feed.
 - **Exam Mode** (`exam.html`): Pick an exam date and a 7/14-day plan length - the app generates a day-by-day plan rotating through build, taper and day-before phases, with brain-food timing for a 3-hour paper, sleep windows, stress-eating guardrails, and three exam-day breakfast presets (eat 2-2.5 hours before the paper). The plan and the chosen breakfast are saved in localStorage. General guidance only, not medical advice.
 - **Hostel No-Cook Recipes** (`hostel.html`): 12 kettle / microwave-only recipes (or no equipment at all), each from 5 ingredients or fewer, with macros + cost + time. Filter by equipment (kettle / microwave / none), by budget (under ₹20 / ₹30), or to high-protein recipes only. All values are typical per-serving estimates.
+- **Transparent Calculation Breakdown — "Show Your Work"** (`calc.html`): Every macro number expands to its source — IFCT 2017 table value × portion = result, worked out line by line, with the table cited. Pick any of 12 Indian foods, set the portion in grams, see the maths live, and log the result to the dashboard. Same table feeds the Scanner, Thali, Mess, Tiffin and Budget pages, so numbers agree across the app.
+- **On-Device Privacy** (`privacy.html`): No account, no server, no upload — the page lists exactly what is stored in this browser (localStorage keys + sizes, live), what never leaves the device (meal photos, voice), and the honest trade-off (no sync, no backup). One-tap "erase all my data" clears every NutriCalix entry from the browser.
+- **Vrat / Fasting Mode** (`vrat.html`): One tap — "Aaj vrat hai" — switches the whole diary to vrat foods only (12 common vrat foods with macros, tap to log), runs a fast timer, protects the streak on a fasting day, and offers Navratri / Ekadashi / Ramzan / Monday presets plus a slow fast-breaking plate. Food customs vary by family; health warning included for diabetes, low BP, pregnancy and medicine-with-food.
+- **Health Profiles** (`medical.html`): Switchable free profiles — Diabetes, PCOS, Thyroid, Anaemia (+ General) — that change daily targets, list foods to favour and watch, give swaps, and flag today's logged meals by name under the active profile. General food-level pointers only; **not medical advice, no dosage guidance, see a doctor** — stated on the page.
+- **Measured Accuracy Report** (`accuracy.html`): The honest claim the app can make about itself — a 50-dish measurement log (breakfast, mains, thalis, snacks, sweets/drinks). Each dish is weighed on a kitchen scale, the app estimate is checked against the IFCT-based reference, and error % is computed live. **No accuracy figure is claimed yet — dishes show "Pending" until actually measured** (needs 2–3 days of real data collection).
+- **Open-Source, Self-Hostable Academic Build**: Public repo (github.com/ritikseth7250/NutriCalix), no build step, no dependencies — the whole app runs with one command (`python -m http.server 3000`, then open `http://localhost:3000`). This README documents the architecture and the IFCT 2017 data sources. Built as a teaching artefact, not a commercial product.
 
 ### Honest scope note
 
@@ -40,6 +46,11 @@ nutricalix/
 ├── canteen.html          # Canteen Dashboard (health-score ranking, ratings)
 ├── exam.html             # Exam Mode (7/14-day plan, paper-day timing)
 ├── hostel.html           # Hostel No-Cook Recipes (kettle / microwave, ≤5 ingredients)
+├── calc.html             # Transparent Calculation Breakdown (IFCT 2017 × portion, show-your-work)
+├── privacy.html          # On-Device Privacy (what is stored, live sizes, one-tap erase)
+├── vrat.html             # Vrat / Fasting Mode (vrat foods, fast timer, presets)
+├── medical.html          # Health Profiles (Diabetes / PCOS / Thyroid / Anaemia, switchable)
+├── accuracy.html         # Measured Accuracy Report (50-dish measurement log, error %)
 ├── css/
 │   └── style.css
 ├── js/
@@ -53,7 +64,12 @@ nutricalix/
 │   ├── tiffin.js               # Tiffin items, presets, fridge-survival, logging
 │   ├── canteen.js              # Canteen menu (demo data), health scores, ratings
 │   ├── exam.js                 # Exam plan generator (build/taper/day-before phases)
-│   └── hostel.js               # No-cook recipes, equipment / budget / protein filters
+│   ├── hostel.js               # No-cook recipes, equipment / budget / protein filters
+│   ├── calc.js                 # IFCT per-100 g table, live portion maths, logging
+│   ├── privacy.js              # Live localStorage inventory + one-tap erase
+│   ├── vrat.js                 # Vrat foods, fast timer, streak, presets
+│   ├── medical.js              # Health profiles, targets, flags on today's log
+│   └── accuracy.js             # 50-dish table, measurement log, live error %
 ├── frontend/             # Stale duplicate copy - NOT served, kept untouched
 └── README.md
 ```

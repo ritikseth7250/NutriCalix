@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mess / Canteen Mode - NutriCalix</title>
+  <meta name="description" content="NutriCalix Mess Mode - See today's hostel mess menu with per-item macros, the protein gap vs your daily target, and cheap add-ons to close it.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link active">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Mess / Canteen Mode</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Aaj mess me kya hai? Today's mess menu with per-item macros, the protein gap vs your daily target, and what to add from outside the mess to close it.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        Daily Target Goal: <strong style="color: #f8fafc;">2,200 kcal / 120g Protein</strong>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">Demo menu — not the real BCET mess menu.</strong>
+      <span style="color: #94a3b8;"> The real hostel mess menu was not available to the app, so this page uses a sample weekly menu for the demo. To use the real menu, replace the menu data in <code>js/mess.js</code> with the hostel's actual weekly menu. All values are typical per-serving estimates, not lab measurements, and nothing here is medical advice.</span>
+    </div>
+
+    <div class="sample-selector-wrap">
+      <div class="sample-selector-title">
+        <span>📅 Pick a day</span>
+        <span style="font-size: 0.75rem; color: #38bdf8;">Today is selected by default</span>
+      </div>
+      <div class="sample-chips">
+        <button type="button" class="sample-chip nx-mess-chip" data-day="0">Sunday</button>
+        <button type="button" class="sample-chip nx-mess-chip" data-day="1">Monday</button>
+        <button type="button" class="sample-chip nx-mess-chip" data-day="2">Tuesday</button>
+        <button type="button" class="sample-chip nx-mess-chip" data-day="3">Wednesday</button>
+        <button type="button" class="sample-chip nx-mess-chip" data-day="4">Thursday</button>
+        <button type="button" class="sample-chip nx-mess-chip" data-day="5">Friday</button>
+        <button type="button" class="sample-chip nx-mess-chip" data-day="6">Saturday</button>
+      </div>
+    </div>
+
+    <h2 id="nxMessDayTitle" style="font-size: 1.5rem; margin-bottom: 1rem;">Today's Mess Menu</h2>
+
+    <div id="nxMessMeals"></div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Whole-day totals</h3>
+
+      <div class="nutrition-grid" id="nxMessTotals"></div>
+
+      <div class="nx-target-bars">
+        <div class="nx-target-row">
+          <span class="nx-target-label">Calories vs daily target (2,200 kcal)</span>
+          <div class="progress-track"><div class="progress-fill fill-cal" id="nxMessCalProgress" style="width: 0%;"></div></div>
+        </div>
+        <div class="nx-target-row">
+          <span class="nx-target-label">Protein vs daily target (120g)</span>
+          <div class="progress-track"><div class="progress-fill fill-pro" id="nxMessProProgress" style="width: 0%;"></div></div>
+        </div>
+      </div>
+
+      <div class="nx-gap-box" id="nxMessGap" style="margin-top: 1.25rem;">
+        <p id="nxMessGapText" style="font-size: 0.95rem; margin: 0;"></p>
+        <p id="nxMessGapPick" style="font-size: 0.9rem; color: #6ee7b7; margin: 0.5rem 0 0 0;"></p>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem;">
+        <button type="button" class="btn btn-primary" id="nxLogDayBtn">
+          <span>Log full mess day to dashboard</span>
+        </button>
+        <a href="scan.html#dashboard" class="btn btn-secondary">
+          <span>View dashboard →</span>
+        </a>
+      </div>
+
+      <p id="nxLoggedNote" class="nx-logged-note" style="display: none;">
+        ✅ Mess meal logged! Open the <a href="scan.html#dashboard" style="color: #6ee7b7; text-decoration: underline;">Daily Dashboard</a> to see it in today's totals.
+      </p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 4rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Close the protein gap — add from outside the mess</h3>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Cheap, hostel-friendly add-ons. Tap "Log it" to add one to today's dashboard.</p>
+      <div class="nx-thali-items" id="nxMessAddons"></div>
+      <p class="nx-thali-note" style="margin-top: 1rem;">Prices are typical Dec 2026 market prices (₹ per serving) and vary by shop and city.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/mess.js"></script>
+</body>
+</html>

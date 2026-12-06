@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measured Accuracy Report - NutriCalix</title>
+  <meta name="description" content="NutriCalix Measured Accuracy Report - 50 real Indian dishes, weighed and photographed, with NutriCalix estimates checked against weighed reference values.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link active">Accuracy Report</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>&larr; Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Measured Accuracy Report</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">The honest claim this app can make about itself — measured, not asserted. 50 real Indian dishes, weighed on a kitchen scale, NutriCalix's estimate checked against the weighed reference.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        Measured so far: <strong style="color: #f8fafc;" id="nxAccCount">0 / 50 dishes</strong><br><span id="nxAccMean">Mean error: — (no data yet)</span>
+      </div>
+    </div>
+
+    <div class="glass-card nx-disclaimer">
+      <strong style="color: #f8fafc;">No accuracy number is claimed yet.</strong>
+      <span style="color: #94a3b8;"> This page is the measurement log, not a result. Until dishes are actually weighed and entered below, the honest status is "pending" — do not quote any accuracy figure from this app in the viva until the table has real rows.</span>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">How a dish is measured (the method)</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8;">1. Cook the dish as usual and weigh the served portion on a kitchen scale (grams). 2. Photograph it from directly above, next to a reference object. 3. Note NutriCalix's estimate for that portion. 4. Compute the reference from IFCT 2017 values for the weighed ingredients (see <a href="calc.html" style="color: #6ee7b7; text-decoration: underline;">Show Your Work</a>). 5. Error % = |estimate &minus; reference| &divide; reference &times; 100. Repeat for 2–3 days across mess, canteen and home food. One photo or one day is not a measurement.</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Record a measurement</h3>
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Saved on this device only. Enter the numbers you actually weighed — never guess them.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+        <label for="nxAccDish" style="font-size: 0.9rem;">Dish</label>
+        <select id="nxAccDish" style="padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15);"></select>
+        <label for="nxAccGrams" style="font-size: 0.9rem;">Weighed (g)</label>
+        <input id="nxAccGrams" type="number" min="10" max="2000" step="10" value="200" style="width: 90px; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15);">
+        <label for="nxAccEst" style="font-size: 0.9rem;">App estimate (kcal)</label>
+        <input id="nxAccEst" type="number" min="1" max="5000" step="1" value="300" style="width: 90px; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15);">
+        <label for="nxAccRef" style="font-size: 0.9rem;">Reference (kcal)</label>
+        <input id="nxAccRef" type="number" min="1" max="5000" step="1" value="320" style="width: 90px; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15);">
+        <button type="button" class="btn btn-primary btn-sm" id="nxAccSaveBtn">Save measurement</button>
+      </div>
+      <p id="nxAccSaved" style="margin-top: 0.75rem; font-size: 0.9rem; color: #6ee7b7;"></p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 4rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">The 50-dish table</h3>
+      <div style="overflow-x: auto;">
+        <table class="meals-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Dish</th>
+              <th>Weighed (g)</th>
+              <th>App estimate (kcal)</th>
+              <th>Reference (kcal)</th>
+              <th>Error %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="nxAccTableBody"></tbody>
+        </table>
+      </div>
+      <p class="nx-thali-note" style="margin-top: 1rem;">Reference = IFCT 2017 values applied to the weighed ingredients. Error % is computed live from your saved measurements. Dishes with no measurement show "Pending".</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/accuracy.js"></script>
+</body>
+</html>
