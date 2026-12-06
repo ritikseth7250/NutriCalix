@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiffin Planner - NutriCalix</title>
-  <meta name="description" content="NutriCalix Tiffin Planner - Plan tomorrow's dabba: pick 3-4 items, see total macros and cost, and which items survive 4 hours without a fridge.">
+  <meta name="description" content="NutriCalix Tiffin Planner - Plan tomorrow's tiffin: pick 3-4 items, see total macros and cost, and which items survive 4 hours without a fridge.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
 </head>
@@ -21,30 +21,41 @@
         <span class="brand-name">NutriCalix</span>
       </a>
 
-      <nav>
-        <ul class="nav-links">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-links" id="primaryNav">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
           <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
-          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
-          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
           <li><a href="gl.html" class="nav-link">GL Lens</a></li>
-          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
-          <li><a href="tiffin.html" class="nav-link active">Tiffin Planner</a></li>
-          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
-          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
-          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
-          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
-          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
-          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
-          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
-          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
-          <li><a href="opensource.html" class="nav-link">Open Source</a></li>
-          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-link nav-drop-btn active" aria-expanded="false" aria-haspopup="true" aria-controls="featuresMenu">Features <span class="nav-caret" aria-hidden="true"></span></button>
+            <ul class="nav-drop-menu" id="featuresMenu">
+              <li><a href="thali.html" class="nav-link nav-drop-link">Thali Breakdown</a></li>
+              <li><a href="mess.html" class="nav-link nav-drop-link">Mess Mode</a></li>
+              <li><a href="budget.html" class="nav-link nav-drop-link">Budget Planner</a></li>
+              <li><a href="tiffin.html" class="nav-link nav-drop-link active">Tiffin Planner</a></li>
+              <li><a href="canteen.html" class="nav-link nav-drop-link">Canteen Dashboard</a></li>
+              <li><a href="exam.html" class="nav-link nav-drop-link">Exam Mode</a></li>
+              <li><a href="hostel.html" class="nav-link nav-drop-link">Hostel Recipes</a></li>
+              <li><a href="calc.html" class="nav-link nav-drop-link">Show Your Work</a></li>
+              <li><a href="privacy.html" class="nav-link nav-drop-link">Privacy</a></li>
+              <li><a href="vrat.html" class="nav-link nav-drop-link">Vrat Mode</a></li>
+              <li><a href="medical.html" class="nav-link nav-drop-link">Health Profiles</a></li>
+              <li><a href="accuracy.html" class="nav-link nav-drop-link">Accuracy Report</a></li>
+              <li><a href="opensource.html" class="nav-link nav-drop-link">Open Source</a></li>
+              <li><a href="scan.html#dashboard" class="nav-link nav-drop-link">Daily Dashboard</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
 
-      <div>
+      <div class="nav-cta">
         <a href="scan.html" class="btn btn-secondary btn-sm">
           <span>← Back to Scanner</span>
         </a>
@@ -57,7 +68,7 @@
     <div class="workspace-header">
       <div>
         <h1 class="page-title">Tiffin Planner</h1>
-        <p style="margin-top: 0.35rem; max-width: 640px;">Kal ka dabba aaj plan karo — pick 3-4 items that fit a tiffin box, see the total macros and cost, and which items survive 4 hours without a fridge.</p>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Plan tomorrow's tiffin today — pick 3-4 items that fit a tiffin box, see the total macros and cost, and which items survive 4 hours without a fridge.</p>
       </div>
       <div style="font-size: 0.85rem; color: #94a3b8;">
         Daily Target Goal: <strong style="color: #f8fafc;">2,200 kcal / 120g Protein</strong>
@@ -72,19 +83,19 @@
     <div class="sample-selector-wrap">
       <div class="sample-selector-title">
         <span>🍱 Quick presets</span>
-        <span style="font-size: 0.75rem; color: #38bdf8;">Tap one to load a ready dabba</span>
+        <span style="font-size: 0.75rem; color: #38bdf8;">Tap one to load a ready tiffin</span>
       </div>
       <div class="sample-chips" id="nxTiffinPresets"></div>
     </div>
 
-    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Pick your dabba items</h2>
+    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Pick your tiffin items</h2>
 
     <div class="glass-card" style="margin-bottom: 1.5rem;">
       <div class="nx-thali-items" id="nxTiffinItems"></div>
     </div>
 
     <div class="glass-card" style="margin-bottom: 4rem;">
-      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Your dabba totals</h3>
+      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Your tiffin totals</h3>
 
       <div class="nutrition-grid" id="nxTiffinTotals"></div>
 
@@ -113,30 +124,12 @@
         <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
         <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
       </div>
-
-      <div style="display: flex; gap: 1.5rem; align-items: center;">
-        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
-        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
-        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
-        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
-        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
-        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
-        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
-        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
-        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
-        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
-        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
-        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
-        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
-        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
-        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
-        <a href="opensource.html" class="nav-link" style="font-size: 0.85rem;">Open Source</a>
-        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
-      </div>
+      <p class="footer-copy">&copy; 2026 NutriCalix</p>
     </div>
   </footer>
 
   <script src="js/nutricalix-store.js"></script>
   <script src="js/tiffin.js"></script>
+  <script src="js/nav.js"></script>
 </body>
 </html>

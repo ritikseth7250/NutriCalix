@@ -8,8 +8,7 @@
  * Health score is computed in the app from the item's macros, not a lab
  * value: it starts at 55, adds for protein share of calories, subtracts
  * for fat share, +8 for whole/minimally-processed items, -8 for fried
- * items, clamped to 5-98. The formula is shown on the page so the
- * examiner can check it.
+ * items, clamped to 5-98. The formula is shown on the page so anyone can check it.
  *
  * The menu is clearly-labelled DEMO data (a sample BCET canteen menu).
  * A live version would need the canteen's daily menu feed.

@@ -1,7 +1,7 @@
 /**
  * NutriCalix — Vrat / Fasting Mode (full diary integration).
  *
- * One tap "Aaj vrat hai": only vrat foods are shown, a fast timer runs
+ * One tap "Fasting today": only vrat foods are shown, a fast timer runs
  * from the moment the mode is switched on, and the day still counts
  * (streak protected) even though normal food is hidden. Presets cover
  * the common observances; food customs vary by family, so the list is

@@ -1,7 +1,7 @@
 /**
  * NutriCalix Tiffin Planner.
  *
- * Plan tomorrow's dabba: pick 3-4 items that fit a tiffin box, see the
+ * Plan tomorrow's tiffin: pick 3-4 items that fit a tiffin box, see the
  * total macros + cost, and which items survive 4 hours without a fridge.
  * Preset combos are one tap away. One-tap logging writes into the shared
  * daily log (js/nutricalix-store.js), so the dashboard on scan.html picks
@@ -35,9 +35,9 @@
   ];
 
   var PRESETS = [
-    { name: 'Veg Power Dabba', items: ['t1', 't12', 't10'], note: 'Pulao + soya fry + peanut chaat — high protein, all 4-hour safe.' },
-    { name: 'Egg Dabba', items: ['t5', 't13', 't11'], note: 'Aloo paratha + egg bhurji + banana — eat the egg first, within 2 hours.' },
-    { name: 'Light Dabba', items: ['t9', 't15', 't6'], note: 'Poha + sprouts + curd — light, easy on the stomach.' }
+    { name: 'Veg Power Tiffin', items: ['t1', 't12', 't10'], note: 'Pulao + soya fry + peanut chaat — high protein, all 4-hour safe.' },
+    { name: 'Egg Tiffin', items: ['t5', 't13', 't11'], note: 'Aloo paratha + egg bhurji + banana — eat the egg first, within 2 hours.' },
+    { name: 'Light Tiffin', items: ['t9', 't15', 't6'], note: 'Poha + sprouts + curd — light, easy on the stomach.' }
   ];
 
   var selected = {};
@@ -183,10 +183,10 @@
       summaryLine.textContent = 'No items picked yet — tick 3-4 items, or tap a preset above.';
       survivalLine.textContent = '';
     } else if (picked.length > 4) {
-      summaryLine.textContent = picked.length + ' items picked — that is a heavy dabba. 3-4 items is the ideal tiffin size.';
+      summaryLine.textContent = picked.length + ' items picked — that is a heavy tiffin. 3-4 items is the ideal tiffin size.';
       survivalLine.textContent = survivalText(picked);
     } else {
-      summaryLine.textContent = picked.length + ' items picked — ideal dabba size. Total about ₹' +
+      summaryLine.textContent = picked.length + ' items picked — ideal tiffin size. Total about ₹' +
         Math.round(t.cost) + ' for the day.';
       survivalLine.textContent = survivalText(picked);
     }
@@ -213,13 +213,13 @@
     if (picked.length === 0) return;
     var t = totals();
     NutriCalixStore.addMeal({
-      name: 'Tiffin Dabba (' + picked.length + ' items: ' + picked.map(function (it) { return it.name; }).join(', ') + ')',
+      name: 'Tiffin (' + picked.length + ' items: ' + picked.map(function (it) { return it.name; }).join(', ') + ')',
       calories: Math.round(t.calories),
       protein: Math.round(t.protein * 10) / 10,
       carbs: Math.round(t.carbs * 10) / 10,
       fat: Math.round(t.fat * 10) / 10
     });
-    showToast('Logged tiffin dabba (' + Math.round(t.calories) + ' kcal) to today\'s dashboard!');
+    showToast('Logged tiffin (' + Math.round(t.calories) + ' kcal) to today\'s dashboard!');
     if (loggedNote) loggedNote.style.display = 'block';
   }
 

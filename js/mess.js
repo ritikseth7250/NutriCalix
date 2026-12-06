@@ -1,14 +1,14 @@
 /**
  * NutriCalix Mess / Canteen Mode.
  *
- * "Aaj mess me kya hai?" - shows today's BCET mess menu (a weekly cycle)
+ * "What's in the mess today?" - shows today's BCET mess menu (a weekly cycle)
  * with per-item macros, the meal and day totals, the protein gap vs the
  * 120g daily target, and cheap add-ons from outside the mess to close the
  * gap. One-tap logging writes into the shared daily log
  * (js/nutricalix-store.js), so the dashboard on scan.html picks it up.
  *
  * IMPORTANT: the real BCET mess menu is NOT available to the app - the
- * weekly menu below is clearly-labelled DEMO data for the viva. To use the
+ * weekly menu below is clearly-labelled DEMO data. To use the
  * real menu, replace the MESS_WEEK data in this file with the hostel's
  * actual weekly menu (same shape, same macro fields).
  *
