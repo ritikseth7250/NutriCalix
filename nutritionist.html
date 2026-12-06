@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Nutritionist - NutriCalix</title>
+  <meta name="description" content="NutriCalix AI Voice Nutritionist - Ask about food calories, macros and healthy choices by voice or text.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link active">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>← Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">AI Voice Nutritionist</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Talk or type - ask about calories, macros, healthy choices, or what you have eaten today.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8; display: flex; align-items: center; gap: 0.5rem;">
+        <span class="badge-pulse"></span>
+        <span>Rule-based demo nutritionist: <strong style="color: #10b981;">Online</strong></span>
+      </div>
+    </div>
+
+    <div class="assessment-box healthy nx-disclaimer" style="margin-bottom: 1.5rem;">
+      <span class="assessment-icon">ℹ️</span>
+      <div class="assessment-text" style="font-size: 0.9rem;">
+        <strong>Demo nutritionist, not medical advice.</strong>
+        Answers come only from NutriCalix's own food data (the Food Scanner dish presets plus a small list of common Indian foods). Values are typical per-serving estimates. For any health condition, allergy or diet plan, please talk to a doctor or qualified dietitian.
+      </div>
+    </div>
+
+    <div class="glass-card nx-chat-card">
+
+      <div class="nx-chat-log" id="nxChatLog" aria-live="polite"></div>
+
+      <div class="nx-chips" style="margin-top: 1.25rem;">
+        <button type="button" class="sample-chip nx-chip" data-q="Is paneer healthy?">🥛 Is paneer healthy?</button>
+        <button type="button" class="sample-chip nx-chip" data-q="Calories in chicken biryani?">🍛 Calories in biryani?</button>
+        <button type="button" class="sample-chip nx-chip" data-q="What should I eat for protein?">💪 High-protein foods</button>
+        <button type="button" class="sample-chip nx-chip" data-q="Suggest a low-carb dinner">🥗 Low-carb dinner</button>
+        <button type="button" class="sample-chip nx-chip" data-q="What have I eaten today?">📊 What have I eaten today?</button>
+      </div>
+
+      <div class="nx-input-row" style="margin-top: 1rem;">
+        <button type="button" class="btn btn-secondary nx-mic-btn" id="nxMicBtn" title="Tap to speak your question" aria-label="Speak your question">
+          <span style="font-size: 1.15rem;">🎤</span>
+        </button>
+        <input type="text" id="nxChatInput" class="nx-chat-input" placeholder="Ask about a food... e.g. calories in dosa?" autocomplete="off">
+        <button type="button" class="btn btn-primary" id="nxSendBtn">Send</button>
+      </div>
+
+      <div class="nx-voice-row">
+        <label class="nx-voice-toggle">
+          <input type="checkbox" id="nxVoiceToggle" checked>
+          <span>Speak replies aloud</span>
+        </label>
+        <span class="nx-mic-hint" id="nxMicHint">Tap the mic and ask, or type below. Voice replies can be switched off above.</span>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nutricalix-store.js"></script>
+  <script src="js/nutritionist.js"></script>
+</body>
+</html>

@@ -115,29 +115,45 @@ const DAILY_TARGETS = {
   fat: 70
 };
 
+// Default demo meals - used only if the shared store (js/nutricalix-store.js)
+// has no log saved for today yet. The store keeps one daily log shared with
+// the Thali and AI Nutritionist pages (localStorage, scoped to today).
+const DEFAULT_DAILY_LOG = [
+  {
+    time: '08:30 AM',
+    name: 'Avocado Toast with Poached Egg',
+    calories: 410,
+    protein: 18,
+    carbs: 34,
+    fat: 22
+  },
+  {
+    time: '11:15 AM',
+    name: 'Greek Yogurt & Almonds',
+    calories: 220,
+    protein: 16,
+    carbs: 12,
+    fat: 10
+  }
+];
+
 const state = {
   currentImageData: null,
   currentFoodKey: 'chicken-rice',
   currentAnalysis: null,
-  dailyLog: [
-    {
-      time: '08:30 AM',
-      name: 'Avocado Toast with Poached Egg',
-      calories: 410,
-      protein: 18,
-      carbs: 34,
-      fat: 22
-    },
-    {
-      time: '11:15 AM',
-      name: 'Greek Yogurt & Almonds',
-      calories: 220,
-      protein: 16,
-      carbs: 12,
-      fat: 10
-    }
-  ]
+  dailyLog: (typeof NutriCalixStore !== 'undefined')
+    ? NutriCalixStore.loadLog()
+    : DEFAULT_DAILY_LOG.slice()
 };
+
+// Persist today's log through the shared store so the Thali and
+// AI Nutritionist pages see the same entries. No-op if the store
+// script failed to load - the dashboard still works in-memory.
+function persistDailyLog() {
+  if (typeof NutriCalixStore !== 'undefined') {
+    NutriCalixStore.saveLog(state.dailyLog);
+  }
+}
 
 let nutritionChart = null;
 
@@ -396,6 +412,7 @@ function initLogButton() {
     };
 
     state.dailyLog.unshift(newLogEntry);
+    persistDailyLog();
 
     updateDashboardUI();
     showToast(`Logged "${newLogEntry.name}" to today's intake!`);
@@ -462,6 +479,7 @@ function renderMealsTable() {
 window.removeMeal = function(index) {
   if (state.dailyLog[index]) {
     const removed = state.dailyLog.splice(index, 1);
+    persistDailyLog();
     updateDashboardUI();
     showToast(`Removed "${removed[0].name}"`);
   }
