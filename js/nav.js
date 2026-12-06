@@ -1,44 +1,56 @@
 /**
- * NutriCalix shared navigation: Features dropdown + mobile hamburger menu.
+ * NutriCalix shared navigation: Features + Modes dropdowns, mobile hamburger menu.
  * Plain JavaScript, no dependencies. Loaded by every page.
  *
  * Behaviour:
- * - "Features" button toggles the dropdown on click/tap (desktop + mobile).
+ * - Each dropdown button toggles its own menu on click/tap (desktop + mobile).
+ *   Opening one closes the other.
  * - Hamburger button toggles the mobile nav panel (<= 992px).
- * - Clicking anywhere outside closes the dropdown; Esc closes everything.
- * - Choosing a link closes the menus. ArrowDown on the Features button
- *   opens the dropdown and moves focus to its first item.
+ * - Clicking anywhere outside closes open dropdowns; Esc closes everything.
+ * - Choosing a link closes the menus. ArrowDown on a dropdown button
+ *   opens its menu and moves focus to its first item.
  */
 (function () {
   'use strict';
 
   var nav = document.querySelector('.main-nav');
   var toggle = document.querySelector('.nav-toggle');
-  var dropBtn = document.querySelector('.nav-drop-btn');
-  var dropdown = document.querySelector('.nav-dropdown');
-  var dropMenu = document.getElementById('featuresMenu');
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll('.nav-dropdown'));
   if (!nav || !toggle) return;
 
   function setExpanded(el, value) {
     el.setAttribute('aria-expanded', value ? 'true' : 'false');
   }
 
-  function closeDropdown(refocus) {
-    if (!dropdown) return;
-    dropdown.classList.remove('open');
-    setExpanded(dropBtn, false);
-    if (refocus && dropBtn) dropBtn.focus();
+  function getParts(dropdown) {
+    return {
+      el: dropdown,
+      btn: dropdown.querySelector('.nav-drop-btn'),
+      menu: dropdown.querySelector('.nav-drop-menu')
+    };
+  }
+
+  function closeDropdown(parts, refocus) {
+    parts.el.classList.remove('open');
+    if (parts.btn) setExpanded(parts.btn, false);
+    if (refocus && parts.btn) parts.btn.focus();
+  }
+
+  function closeAllDropdowns() {
+    dropdowns.forEach(function (dropdown) {
+      closeDropdown(getParts(dropdown), false);
+    });
+  }
+
+  function isOpen(parts) {
+    return parts.el.classList.contains('open');
   }
 
   function closeMobileNav() {
     nav.classList.remove('open');
     setExpanded(toggle, false);
     toggle.setAttribute('aria-label', 'Open menu');
-    closeDropdown(false);
-  }
-
-  function isDropdownOpen() {
-    return dropdown && dropdown.classList.contains('open');
+    closeAllDropdowns();
   }
 
   function isMobileNavOpen() {
@@ -46,8 +58,7 @@
   }
 
   toggle.addEventListener('click', function () {
-    var willOpen = !isMobileNavOpen();
-    if (willOpen) {
+    if (!isMobileNavOpen()) {
       nav.classList.add('open');
       setExpanded(toggle, true);
       toggle.setAttribute('aria-label', 'Close menu');
@@ -56,46 +67,50 @@
     }
   });
 
-  if (dropBtn && dropdown) {
-    dropBtn.addEventListener('click', function (event) {
+  dropdowns.forEach(function (dropdown) {
+    var parts = getParts(dropdown);
+    if (!parts.btn) return;
+
+    parts.btn.addEventListener('click', function (event) {
       event.stopPropagation();
-      if (isDropdownOpen()) {
-        closeDropdown(false);
-      } else {
-        dropdown.classList.add('open');
-        setExpanded(dropBtn, true);
+      var wasOpen = isOpen(parts);
+      closeAllDropdowns();
+      if (!wasOpen) {
+        parts.el.classList.add('open');
+        setExpanded(parts.btn, true);
       }
     });
 
-    dropBtn.addEventListener('keydown', function (event) {
+    parts.btn.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        if (!isDropdownOpen()) {
-          dropdown.classList.add('open');
-          setExpanded(dropBtn, true);
-        }
-        var first = dropMenu && dropMenu.querySelector('a');
+        closeAllDropdowns();
+        parts.el.classList.add('open');
+        setExpanded(parts.btn, true);
+        var first = parts.menu && parts.menu.querySelector('a');
         if (first) first.focus();
       }
     });
 
-    dropMenu.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        event.stopPropagation();
-        closeDropdown(true);
-      }
-    });
-  }
+    if (parts.menu) {
+      parts.menu.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          closeDropdown(parts, true);
+        }
+      });
+    }
+  });
 
   document.addEventListener('click', function (event) {
-    if (dropdown && !dropdown.contains(event.target)) {
-      closeDropdown(false);
-    }
+    dropdowns.forEach(function (dropdown) {
+      if (!dropdown.contains(event.target)) closeDropdown(getParts(dropdown), false);
+    });
   });
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
-      closeDropdown(false);
+      closeAllDropdowns();
       if (isMobileNavOpen()) closeMobileNav();
     }
   });

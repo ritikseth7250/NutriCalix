@@ -1891,6 +1891,13 @@ img {
   color: var(--emerald-light);
 }
 
+/* The last dropdown ("Modes") sits nearest the right edge: align its
+   menu to the button's right edge so it never overflows the viewport. */
+.nav-links > li:last-child .nav-drop-menu {
+  left: auto;
+  right: 0;
+}
+
 /* --- Footer: brand + copyright only --- */
 .footer-copy {
   font-size: 0.82rem;
@@ -1930,7 +1937,7 @@ img {
 /* --- Tablet and below: hamburger menu --- */
 @media (max-width: 1100px) {
   .nav-links {
-    gap: 1.25rem;
+    gap: 1rem;
   }
 }
 
