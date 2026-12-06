@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Source - NutriCalix</title>
+  <meta name="description" content="NutriCalix is open source under the MIT License - read the code, run it yourself with one command, and contribute. Built as a teaching artefact, not a commercial product.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <span class="brand-name">NutriCalix</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="scan.html" class="nav-link">Food Scanner</a></li>
+          <li><a href="nutritionist.html" class="nav-link">AI Nutritionist</a></li>
+          <li><a href="thali.html" class="nav-link">Thali Breakdown</a></li>
+          <li><a href="mess.html" class="nav-link">Mess Mode</a></li>
+          <li><a href="gl.html" class="nav-link">GL Lens</a></li>
+          <li><a href="budget.html" class="nav-link">Budget Planner</a></li>
+          <li><a href="tiffin.html" class="nav-link">Tiffin Planner</a></li>
+          <li><a href="canteen.html" class="nav-link">Canteen Dashboard</a></li>
+          <li><a href="exam.html" class="nav-link">Exam Mode</a></li>
+          <li><a href="hostel.html" class="nav-link">Hostel Recipes</a></li>
+          <li><a href="calc.html" class="nav-link">Show Your Work</a></li>
+          <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+          <li><a href="vrat.html" class="nav-link">Vrat Mode</a></li>
+          <li><a href="medical.html" class="nav-link">Health Profiles</a></li>
+          <li><a href="accuracy.html" class="nav-link">Accuracy Report</a></li>
+          <li><a href="opensource.html" class="nav-link active">Open Source</a></li>
+          <li><a href="scan.html#dashboard" class="nav-link">Daily Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="scan.html" class="btn btn-secondary btn-sm">
+          <span>&larr; Back to Scanner</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="workspace-header">
+      <div>
+        <h1 class="page-title">Open Source</h1>
+        <p style="margin-top: 0.35rem; max-width: 640px;">Every line of NutriCalix is public. Read it, run it yourself, break it, improve it — that is the point. This is a final-year teaching project, not a commercial product.</p>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">
+        License: <strong style="color: #f8fafc;">MIT</strong><br>Public repo, no paywall
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">What open source means here</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8;">The whole project — every page, every calculation, every food value — lives in a public repository that anyone can read. There is no hidden server, no private model, and no paid tier: the app you see on the live site is exactly the code in the repo. It was built this way on purpose, so that a teacher, a classmate, or a viva examiner can open any file and see how each number is produced. Nothing about NutriCalix is claimed to be the first of its kind — the honest difference is that it is free, student-focused, and fully inspectable, while the commercial nutrition apps it was compared against keep their code and their data closed.</p>
+      <p style="margin-top: 1rem; font-size: 0.95rem;">
+        <a href="https://github.com/ritikseth7250/NutriCalix" class="nav-link" style="font-size: 1rem; color: #38bdf8;">github.com/ritikseth7250/NutriCalix &rarr;</a>
+      </p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Run it yourself — one command</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">No installation, no dependencies, no build step, no account. Any computer with Python can run the whole app:</p>
+      <pre style="background: #0f172a; border: 1px solid #1e293b; border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.9rem; color: #e2e8f0;"><code>git clone https://github.com/ritikseth7250/NutriCalix.git
+cd NutriCalix
+python -m http.server 3000</code></pre>
+      <p style="margin-top: 1rem; font-size: 0.9rem; color: #94a3b8;">Then open <code>http://localhost:3000</code> in your browser. That is the entire setup. You can also open <code>index.html</code> directly as a file, but the local server is the reliable way — some browser features behave better over http than over a file path.</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Tech stack — deliberately boring</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8;">Plain HTML5, CSS3, and JavaScript (ES6). No framework, no bundler, no backend, no database, and no login. The stack is boring on purpose: a student opening the project for the first time should be able to follow it with nothing more than a text editor and a browser.</p>
+      <div style="overflow-x: auto; margin-top: 1rem;">
+        <table class="meals-table">
+          <thead>
+            <tr><th>Layer</th><th>What it is</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pages</td><td>One <code>.html</code> file per feature (scanner, thali, mess, budget&hellip;)</td><td>Each feature can be read, tested, and graded on its own</td></tr>
+            <tr><td>Styling</td><td>One shared stylesheet, <code>css/style.css</code></td><td>Every page looks the same without repeating CSS</td></tr>
+            <tr><td>Data</td><td>Browser localStorage, via <code>js/nutricalix-store.js</code></td><td>No server to run, no database to set up, nothing leaves the device</td></tr>
+            <tr><td>Logic</td><td>One <code>.js</code> file per feature page</td><td>The code for a feature lives next to the page that uses it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">How the app fits together</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8;">In plain words: <code>index.html</code> is the home page and <code>scan.html</code> is the Food Scanner plus the Daily Dashboard. Every other page is one feature — Thali Breakdown, Mess Mode, GL Lens, Budget Planner, and the rest. The pages do not talk to a server; instead they all share one small store, <code>js/nutricalix-store.js</code>, which keeps today's food log in the browser's localStorage. When the Thali page logs a thali, or the Mess page logs a full mess day, the same store is updated, so the Dashboard on <code>scan.html</code> sees it immediately. Each feature page has its own JavaScript file (for example <code>js/thali.js</code> for the thali page, <code>js/mess.js</code> for the mess page) that holds that feature's data and maths. The food numbers themselves come from one shared table — the IFCT 2017 values in <code>js/calc.js</code> — so the Scanner, Thali, Mess, Tiffin, and Budget pages all agree with each other. The full file-by-file map is in the README, under "Project Structure" and "Architecture".</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Data sources — and their limits</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8;">The nutrition values come from the <strong style="color: #f8fafc;">Indian Food Composition Tables (IFCT) 2017</strong>, published by the National Institute of Nutrition (ICMR), Hyderabad — the standard reference for Indian foods. Where an IFCT value was not available for a dish, the app uses a typical per-serving estimate, and every such value is labelled on the page as an estimate. All calorie and macro figures in this app are typical per-serving estimates, not lab measurements of the food on your plate. The glycemic index values are typical published values, and the mess and canteen menus are clearly-labelled demo data until the real BCET menus replace them. Nothing on any page is medical advice: for a health condition, an allergy, or a diet plan, talk to a doctor or a qualified dietitian. The Accuracy Report page (<a href="accuracy.html" class="nav-link" style="font-size: 0.9rem; color: #38bdf8;">accuracy.html</a>) shows the same honesty in numbers — it will only claim an accuracy figure once dishes have actually been weighed and measured.</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">How to contribute</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">Contributions are welcome — a better food value, a real mess menu, a bug fix, a new feature. The flow is the standard one:</p>
+      <ol style="font-size: 0.9rem; color: #94a3b8; padding-left: 1.25rem; margin: 0;">
+        <li style="margin-bottom: 0.5rem;"><strong style="color: #f8fafc;">Fork</strong> the repository on GitHub.</li>
+        <li style="margin-bottom: 0.5rem;"><strong style="color: #f8fafc;">Change</strong> what you want to improve — keep the honest-labelling rule: estimates stay labelled as estimates, and no claim is added that the data cannot support.</li>
+        <li style="margin-bottom: 0.5rem;"><strong style="color: #f8fafc;">Open a pull request</strong> describing what you changed and why. Small, focused pull requests are easier to review than large ones.</li>
+      </ol>
+      <p style="margin-top: 1rem; font-size: 0.9rem; color: #94a3b8;">If you are a student using this project to learn, the best place to start is <code>js/calc.js</code> (the IFCT food table) or any single feature page — each one is small enough to read in one sitting.</p>
+    </div>
+
+    <div class="glass-card" style="margin-bottom: 4rem;">
+      <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">License — MIT</h3>
+      <p style="font-size: 0.9rem; color: #94a3b8;">NutriCalix is released under the MIT License (see the <code>LICENSE</code> file in the repository, copyright Ritik Kumar, 2026). In short: you may use, copy, modify, and share the code, including for commercial purposes, as long as the license and copyright notice stay with it. The software is provided "as is", without warranty of any kind — and the nutrition figures are estimates, not medical advice.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <div>
+        <div style="font-weight: 700; color: #f8fafc; font-size: 1.1rem; margin-bottom: 0.25rem;">NutriCalix</div>
+        <p style="font-size: 0.82rem; margin: 0;">AI-assisted dietary recognition and nutritional estimation system.</p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        <a href="index.html" class="nav-link" style="font-size: 0.85rem;">Home Overview</a>
+        <a href="scan.html" class="nav-link" style="font-size: 0.85rem;">Food Scanner</a>
+        <a href="nutritionist.html" class="nav-link" style="font-size: 0.85rem;">AI Nutritionist</a>
+        <a href="thali.html" class="nav-link" style="font-size: 0.85rem;">Thali Breakdown</a>
+        <a href="mess.html" class="nav-link" style="font-size: 0.85rem;">Mess Mode</a>
+        <a href="gl.html" class="nav-link" style="font-size: 0.85rem;">GL Lens</a>
+        <a href="budget.html" class="nav-link" style="font-size: 0.85rem;">Budget Planner</a>
+        <a href="tiffin.html" class="nav-link" style="font-size: 0.85rem;">Tiffin Planner</a>
+        <a href="canteen.html" class="nav-link" style="font-size: 0.85rem;">Canteen Dashboard</a>
+        <a href="exam.html" class="nav-link" style="font-size: 0.85rem;">Exam Mode</a>
+        <a href="hostel.html" class="nav-link" style="font-size: 0.85rem;">Hostel Recipes</a>
+        <a href="calc.html" class="nav-link" style="font-size: 0.85rem;">Show Your Work</a>
+        <a href="privacy.html" class="nav-link" style="font-size: 0.85rem;">Privacy</a>
+        <a href="vrat.html" class="nav-link" style="font-size: 0.85rem;">Vrat Mode</a>
+        <a href="medical.html" class="nav-link" style="font-size: 0.85rem;">Health Profiles</a>
+        <a href="accuracy.html" class="nav-link" style="font-size: 0.85rem;">Accuracy Report</a>
+        <a href="opensource.html" class="nav-link" style="font-size: 0.85rem;">Open Source</a>
+        <a href="scan.html#dashboard" class="nav-link" style="font-size: 0.85rem;">Dashboard Top</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

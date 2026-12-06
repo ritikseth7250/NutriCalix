@@ -23,7 +23,7 @@ This is an ongoing project currently in development (final submission planned af
 - **Vrat / Fasting Mode** (`vrat.html`): One tap — "Aaj vrat hai" — switches the whole diary to vrat foods only (12 common vrat foods with macros, tap to log), runs a fast timer, protects the streak on a fasting day, and offers Navratri / Ekadashi / Ramzan / Monday presets plus a slow fast-breaking plate. Food customs vary by family; health warning included for diabetes, low BP, pregnancy and medicine-with-food.
 - **Health Profiles** (`medical.html`): Switchable free profiles — Diabetes, PCOS, Thyroid, Anaemia (+ General) — that change daily targets, list foods to favour and watch, give swaps, and flag today's logged meals by name under the active profile. General food-level pointers only; **not medical advice, no dosage guidance, see a doctor** — stated on the page.
 - **Measured Accuracy Report** (`accuracy.html`): The honest claim the app can make about itself — a 50-dish measurement log (breakfast, mains, thalis, snacks, sweets/drinks). Each dish is weighed on a kitchen scale, the app estimate is checked against the IFCT-based reference, and error % is computed live. **No accuracy figure is claimed yet — dishes show "Pending" until actually measured** (needs 2–3 days of real data collection).
-- **Open-Source, Self-Hostable Academic Build**: Public repo (github.com/ritikseth7250/NutriCalix), no build step, no dependencies — the whole app runs with one command (`python -m http.server 3000`, then open `http://localhost:3000`). This README documents the architecture and the IFCT 2017 data sources. Built as a teaching artefact, not a commercial product.
+- **Open-Source, Self-Hostable Academic Build** (`opensource.html`): Public repo (github.com/ritikseth7250/NutriCalix), released under the MIT License (`LICENSE`, copyright Ritik Kumar, 2026) — no build step, no dependencies, the whole app runs with one command (`python -m http.server 3000`, then open `http://localhost:3000`). The page explains what open source means for the project, the plain-HTML/CSS/JS architecture, the IFCT 2017 data sources, and how to contribute (fork, change, open a pull request). Built as a teaching artefact, not a commercial product.
 
 ### Honest scope note
 
@@ -51,6 +51,8 @@ nutricalix/
 ├── vrat.html             # Vrat / Fasting Mode (vrat foods, fast timer, presets)
 ├── medical.html          # Health Profiles (Diabetes / PCOS / Thyroid / Anaemia, switchable)
 ├── accuracy.html         # Measured Accuracy Report (50-dish measurement log, error %)
+├── opensource.html       # Open Source (MIT License, self-hosting, architecture, data sources)
+├── LICENSE               # MIT License (copyright Ritik Kumar, 2026)
 ├── css/
 │   └── style.css
 ├── js/
@@ -73,6 +75,32 @@ nutricalix/
 ├── frontend/             # Stale duplicate copy - NOT served, kept untouched
 └── README.md
 ```
+
+## Architecture
+
+The app is deliberately simple: plain HTML5, CSS3 and JavaScript (ES6), no framework, no bundler, no backend, no database, no login.
+
+- **Pages** — `index.html` is the home page and `scan.html` is the Food Scanner + Daily Dashboard. Every other page is one feature (Thali, Mess, GL Lens, Budget, Tiffin, Canteen, Exam, Hostel, Calculation, Privacy, Vrat, Medical, Accuracy, Open Source), so each feature can be read, tested and graded on its own.
+- **Shared store** — all pages log into the same daily food log through `js/nutricalix-store.js`, which keeps today's log in the browser's localStorage. There is no server, so nothing leaves the device; the trade-off is no sync and no backup.
+- **One JS file per feature** — each feature page has its own script (`js/thali.js`, `js/mess.js`, `js/budget.js` …) holding that feature's data and maths, next to the page that uses it.
+- **One shared food table** — the IFCT 2017 per-100 g values in `js/calc.js` feed the Scanner, Thali, Mess, Tiffin and Budget pages, so the numbers agree across the app. The Calculation page (`calc.html`) shows the working for any number: IFCT value × portion = result.
+- **Styling** — a single shared stylesheet, `css/style.css`, gives every page the same dark theme.
+
+### Self-hosting (one command)
+
+```bash
+python -m http.server 3000
+```
+
+Then open `http://localhost:3000`. No installation or dependencies — see "Running Locally" below. The live site is served the same way from the repository root (Vercel serves the root files).
+
+## Data sources
+
+- **Indian Food Composition Tables (IFCT) 2017**, National Institute of Nutrition (ICMR), Hyderabad — the standard reference for Indian foods. Per-100 g values from IFCT are the base for the shared food table in `js/calc.js`.
+- **Typical per-serving estimates** — where an IFCT value was not available for a dish, the app uses a typical per-serving estimate, labelled as an estimate on the page. All calorie and macro figures in this app are typical per-serving estimates, not lab measurements of the food on your plate.
+- **Glycemic index values** — typical published GI values, used by the GL Lens; informational only.
+- **Mess and canteen menus** — clearly-labelled demo data until the real BCET mess and canteen menus replace them (replace the data in `js/mess.js` / `js/canteen.js`).
+- **Nothing here is medical advice** — for a health condition, an allergy, or a diet plan, see a doctor or a qualified dietitian. The Accuracy Report page (`accuracy.html`) only claims an accuracy figure once dishes have actually been weighed and measured.
 
 ## Running Locally
 
