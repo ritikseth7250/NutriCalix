@@ -15,6 +15,13 @@
  * Until js/firebase-config.js holds real values from the Firebase
  * console, the button shows a clear "setup needed" state and no Firebase
  * code is downloaded at all, so nothing can break or error.
+ *
+ * Sign-in gate (Round 3): feature pages load js/gate.js in the head,
+ * which hides the feature content until this script reports the auth
+ * state. Signed-out visitors get a lock screen with a
+ * "Sign in with Google" button instead of the feature; signing in
+ * reveals the content in place, and signing out locks it again. Pages
+ * without gate.js (homepage, Privacy, Open Source) stay open.
  */
 (function () {
   'use strict';
@@ -94,6 +101,107 @@
     var currentUser = null;
     var busy = false;
 
+    /* ---- Sign-in gate (feature pages only, see js/gate.js) ---- */
+    var gated = !!window.NUTRICALIX_GATED;
+    var lockEl = null;
+    var lockBtn = null;
+    var lockText = null;
+    var lockLabel = null;
+
+    var LOCK_ICON =
+      '<svg class="auth-gate-icon" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" ' +
+      'stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<rect x="4" y="11" width="16" height="10" rx="2"/>' +
+      '<path d="M8 11V7a4 4 0 0 1 8 0v4"/>' +
+      '</svg>';
+
+    function ensureLock() {
+      if (lockEl) return lockEl;
+      lockEl = document.getElementById('authGateLock');
+      if (!lockEl) {
+        lockEl = document.createElement('section');
+        lockEl.id = 'authGateLock';
+      }
+      lockEl.className = 'container auth-gate';
+      lockEl.innerHTML =
+        '<div class="auth-gate-card">' +
+        LOCK_ICON +
+        '<h1 class="auth-gate-title">Sign in to use this feature</h1>' +
+        '<p class="auth-gate-text"></p>' +
+        '<button type="button" class="auth-gate-btn">' +
+        GOOGLE_G +
+        '<span class="auth-gate-btn-label">Sign in with Google</span>' +
+        '</button>' +
+        '<p class="auth-gate-note">Your food data stays linked to your ' +
+        'account, so it follows you across devices.</p>' +
+        '</div>';
+      lockText = lockEl.querySelector('.auth-gate-text');
+      lockBtn = lockEl.querySelector('.auth-gate-btn');
+      lockLabel = lockEl.querySelector('.auth-gate-btn-label');
+      lockBtn.addEventListener('click', function () {
+        if (ready) signIn();
+      });
+      if (!lockEl.parentNode) {
+        var main = document.querySelector('main');
+        if (main && main.parentNode) {
+          main.parentNode.insertBefore(lockEl, main);
+        } else {
+          document.body.appendChild(lockEl);
+        }
+      }
+      return lockEl;
+    }
+
+    function setGateState(state) {
+      if (!gated) return;
+      ensureLock();
+      var label = lockLabel;
+      if (state === 'checking') {
+        lockText.textContent = 'Checking your sign-in…';
+        lockBtn.hidden = true;
+      } else if (state === 'unavailable') {
+        lockText.textContent =
+          'Google sign-in is unavailable right now. ' +
+          'Please check your connection and reload the page.';
+        lockBtn.hidden = true;
+      } else if (state === 'busy') {
+        lockText.textContent =
+          'NutriCalix features are available after you sign in. ' +
+          'Sign in with Google to continue.';
+        lockBtn.hidden = false;
+        lockBtn.disabled = true;
+        label.textContent = 'Signing in...';
+      } else { // locked
+        lockText.textContent =
+          'NutriCalix features are available after you sign in. ' +
+          'Sign in with Google to continue.';
+        lockBtn.hidden = false;
+        lockBtn.disabled = false;
+        label.textContent = 'Sign in with Google';
+      }
+    }
+
+    function applyGate(user, unavailable) {
+      if (!gated) return;
+      var html = document.documentElement;
+      if (user) {
+        html.classList.remove('gate-checking');
+        html.classList.remove('gate-locked');
+        if (lockEl && lockEl.parentNode) {
+          lockEl.parentNode.removeChild(lockEl);
+        }
+        lockEl = null;
+        lockBtn = null;
+        lockText = null;
+        lockLabel = null;
+        return;
+      }
+      html.classList.remove('gate-checking');
+      html.classList.add('gate-locked');
+      setGateState(unavailable ? 'unavailable' : (busy ? 'busy' : 'locked'));
+    }
+
     function closeMenu() {
       menu.hidden = true;
       button.setAttribute('aria-expanded', 'false');
@@ -170,6 +278,7 @@
       busy = true;
       closeMenu();
       renderBusy('Signing in...');
+      if (gated && lockEl) setGateState('busy');
       var provider = new window.firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider)
         .then(function (result) {
@@ -180,6 +289,7 @@
         .catch(function (error) {
           busy = false;
           renderSignedOut();
+          if (gated && lockEl) setGateState('locked');
           var code = error && error.code;
           if (code === 'auth/popup-closed-by-user' ||
               code === 'auth/cancelled-popup-request') {
@@ -198,6 +308,7 @@
           busy = false;
           closeMenu();
           renderSignedOut();
+          applyGate(null); // feature pages lock again right away
         })
         .catch(function () {
           busy = false;
@@ -245,6 +356,16 @@
 
     renderSignedOut();
 
+    if (gated) {
+      // Content is already hidden by gate.js; show the lock card in its
+      // "checking" state until Firebase reports the real auth state.
+      if (ready) {
+        setGateState('checking');
+      } else {
+        applyGate(null, true);
+      }
+    }
+
     if (!ready) {
       // Placeholder config: show the setup-needed state, download nothing.
       button.classList.add('auth-btn-setup');
@@ -280,6 +401,7 @@
       window.NutriCalixAuth = { user: null, configured: true };
       auth.onAuthStateChanged(function (user) {
         window.NutriCalixAuth.user = user || null;
+        applyGate(user || null);
         if (user) {
           renderSignedIn(user);
         } else if (!busy) {
@@ -289,6 +411,7 @@
     }).catch(function () {
       // SDK blocked or offline: leave a calm, working header behind.
       renderSignedOut();
+      applyGate(null, true);
       button.classList.add('auth-btn-setup');
       button.title = 'Google sign-in is unavailable right now';
       window.NutriCalixAuth = { user: null, configured: false };

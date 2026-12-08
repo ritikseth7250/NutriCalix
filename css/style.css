@@ -2467,3 +2467,105 @@ html[data-theme="light"] .auth-menu {
     padding: 0 0.7rem;
   }
 }
+
+/* ============================================================
+   Sign-in gate (Round 3): feature content stays hidden until
+   the visitor signs in with Google. js/gate.js adds the
+   gate-checking class in the head; js/auth.js swaps it for
+   gate-locked (signed out) or removes it (signed in).
+   ============================================================ */
+html.gate-checking main,
+html.gate-locked main {
+  display: none;
+}
+.auth-gate {
+  display: flex;
+  justify-content: center;
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+.auth-gate-card {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.auth-gate-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 1rem;
+  color: var(--emerald-primary);
+}
+.auth-gate-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.6rem;
+}
+.auth-gate-text {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin-bottom: 1.6rem;
+}
+.auth-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.auth-gate-btn:hover:not(:disabled) {
+  border-color: var(--emerald-primary);
+  color: var(--emerald-light);
+  box-shadow: var(--shadow-glow);
+}
+.auth-gate-btn:focus-visible {
+  outline: 2px solid var(--emerald-primary);
+  outline-offset: 2px;
+}
+.auth-gate-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.auth-gate-btn[hidden] {
+  display: none;
+}
+.auth-gate-note {
+  margin-top: 1.3rem;
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+  line-height: 1.5;
+}
+.auth-gate-note a {
+  color: var(--emerald-light);
+}
+html[data-theme="light"] .auth-gate-btn {
+  background: rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 640px) {
+  .auth-gate {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .auth-gate-card {
+    padding: 2rem 1.3rem;
+  }
+  .auth-gate-title {
+    font-size: 1.35rem;
+  }
+}
