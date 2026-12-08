@@ -1,10 +1,18 @@
 /**
- * NutriCalix AI Voice Nutritionist (demo).
+ * NutriCalix AI Voice Nutritionist.
  *
- * A rule-based chat nutritionist that answers ONLY from NutriCalix's own food
- * data: the 5 dish presets from js/app.js (same numbers) plus a small built-in
- * knowledge base of common Indian foods. It does not call any API, model or
- * paid service, and it is not medical advice.
+ * Health and nutrition questions are sent to NutriCalix's own server
+ * endpoint (POST /api/nutritionist), which calls Google Gemini with a
+ * nutrition-only system prompt. The API key lives only in the server's
+ * environment variables - visitors never enter anything.
+ *
+ * Anything that is not a health or nutrition question is not answered
+ * at all: the page shows exactly "You can only ask nutrients-related
+ * questions here."
+ *
+ * If the live service is unavailable, the built-in rule-based answers
+ * below (NutriCalix's own food data) are shown as a clearly labelled
+ * predefined fallback. Nothing here is medical advice.
  *
  * Voice input uses the browser Web Speech API (SpeechRecognition, with the
  * webkit prefix). If the browser has no speech recognition, the mic button
@@ -269,6 +277,7 @@
     bubble.textContent = text; // textContent, never innerHTML: user input stays inert.
     chatLog.appendChild(bubble);
     chatLog.scrollTop = chatLog.scrollHeight;
+    return bubble;
   }
 
   function speak(text) {
@@ -302,18 +311,110 @@
     }
   }
 
+  var DECLINE_MESSAGE = 'You can only ask nutrients-related questions here.';
+
+  // Client-side guard: only health / nutrition questions are sent to the
+  // API at all. Anything else gets the exact decline message and no
+  // answer. The server's system prompt enforces the same rule, so an
+  // off-topic question is declined even if it slips past this list.
+  var NUTRITION_KEYWORDS = [
+    'calorie', 'calories', 'kcal', 'protein', 'carb', 'carbs', 'fat', 'fats',
+    'fiber', 'fibre', 'nutrient', 'nutrients', 'nutrition', 'vitamin',
+    'mineral', 'diet', 'meal', 'meals', 'breakfast', 'lunch', 'dinner',
+    'snack', 'eat', 'eaten', 'eating', 'food', 'foods', 'healthy', 'health',
+    'weight', 'bmi', 'fasting', 'fast', 'hungry', 'hunger', 'recipe',
+    'cook', 'cooking', 'ingredient', 'ingredients', 'sugar', 'salt',
+    'sodium', 'cholesterol', 'hydration', 'water', 'macro', 'macros',
+    'glycemic', 'glycaemic', 'diabetes', 'blood pressure', 'allergy',
+    'allergic', 'pregnant', 'pregnancy', 'fever', 'pain', 'stomach',
+    'digestion', 'muscle', 'energy', 'thirsty', 'vegetarian', 'vegan',
+    'keto', 'portion', 'serving', 'plate', 'thali', 'mess', 'canteen',
+    'hostel food', 'good for me', 'bad for me', 'should i eat',
+    'what have i eaten', 'my totals', 'my intake'
+  ];
+
+  function isNutritionQuestion(text) {
+    var lower = ' ' + text.toLowerCase() + ' ';
+    for (var i = 0; i < NUTRITION_KEYWORDS.length; i++) {
+      if (lower.indexOf(NUTRITION_KEYWORDS[i]) !== -1) return true;
+    }
+    // Any food NutriCalix already knows about counts as nutrition.
+    return !!findFood(text);
+  }
+
+  function isTodayTotalsQuestion(text) {
+    return /\b(today|eaten|ate|my (day|total|totals|intake|diet|food)|dashboard)\b/i.test(text);
+  }
+
+  function askServer(question) {
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller
+      ? setTimeout(function () { controller.abort(); }, 30000)
+      : null;
+    return Promise.resolve().then(function () {
+      return fetch('/api/nutritionist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: question }),
+        signal: controller ? controller.signal : undefined
+      });
+    }).then(function (response) {
+      if (timer) clearTimeout(timer);
+      if (!response.ok) throw new Error('AI service unavailable');
+      return response.json();
+    }).then(function (data) {
+      if (!data || typeof data.answer !== 'string' || !data.answer.trim()) {
+        throw new Error('Empty answer');
+      }
+      return data.answer.trim();
+    });
+  }
+
   function sendQuestion(text) {
     var question = (text !== undefined ? text : chatInput.value).trim();
     if (!question) return;
     stopSpeaking();
     addMessage(question, 'user');
     chatInput.value = '';
-    var reply = answerQuestion(question);
-    // Small pause so it feels like a conversation, not an instant lookup.
-    setTimeout(function () {
-      addMessage(reply, 'bot');
-      speak(reply);
-    }, 350);
+
+    // Off-topic: no answer at all, only the exact decline message.
+    if (!isNutritionQuestion(question)) {
+      setTimeout(function () {
+        addMessage(DECLINE_MESSAGE, 'bot');
+        speak(DECLINE_MESSAGE);
+      }, 250);
+      return;
+    }
+
+    // "What have I eaten today?" is answered from this device's own log,
+    // which the server cannot see.
+    if (isTodayTotalsQuestion(question)) {
+      var localReply = answerQuestion(question);
+      setTimeout(function () {
+        addMessage(localReply, 'bot');
+        speak(localReply);
+      }, 350);
+      return;
+    }
+
+    var thinking = addMessage('Thinking...', 'bot');
+    sendBtn.disabled = true;
+
+    askServer(question).then(function (answer) {
+      thinking.textContent = answer;
+      chatLog.scrollTop = chatLog.scrollHeight;
+      speak(answer);
+    }).catch(function () {
+      // Live service unavailable (for example the server key is not set
+      // up yet): show the predefined answers, clearly labelled.
+      var fallback = answerQuestion(question);
+      thinking.textContent =
+        '[Predefined fallback - live AI is unavailable right now]\n' + fallback;
+      chatLog.scrollTop = chatLog.scrollHeight;
+      speak(fallback);
+    }).then(function () {
+      sendBtn.disabled = false;
+    });
   }
 
   function setupVoice() {
@@ -418,7 +519,8 @@
     setupVoice();
 
     // Opening message.
-    addMessage('Hello! I am your AI Voice Nutritionist. Tap the mic and ask me about ' +
-      'a food, or type below. Try "Is paneer healthy?" or "What have I eaten today?"', 'bot');
+    addMessage('Hello! I am your AI Voice Nutritionist. Ask me only health and ' +
+      'nutrition questions - tap the mic or type below. Try "Is paneer healthy?" ' +
+      'or "What have I eaten today?"', 'bot');
   });
 })();

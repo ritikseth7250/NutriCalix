@@ -55,7 +55,7 @@
         var note = document.getElementById('nxPrivacyErased');
         if (note) {
           note.textContent = removed > 0
-            ? 'Done — erased ' + removed + ' stored item(s) from this browser. Your food log, vrat state, measurements, ratings and profile choice are gone.'
+            ? 'Done — erased ' + removed + ' stored item(s) from this browser. Your food log, fasting state, measurements, ratings and profile choice are gone.'
             : 'Nothing to erase — no NutriCalix data was stored in this browser.';
         }
         liveSummary();

@@ -131,6 +131,19 @@
       row.appendChild(macrosCell);
       wrap.appendChild(row);
     });
+    var shortfall = document.getElementById('nxBudgetShortfall');
+    if (shortfall) {
+      var PROTEIN_TARGET = 100; // the stated goal on this page: 100g protein
+      if (totalProtein < PROTEIN_TARGET) {
+        shortfall.hidden = false;
+        shortfall.textContent = 'Heads up: this plan gives about ' + fmt(totalProtein) +
+          'g protein, which is ' + fmt(PROTEIN_TARGET - totalProtein) +
+          'g below the ' + PROTEIN_TARGET + 'g/day target. Add a boiled egg or a glass of milk to close the gap.';
+      } else {
+        shortfall.hidden = true;
+        shortfall.textContent = '';
+      }
+    }
     if (summary) {
       var under = 150 - totalCost;
       summary.textContent = 'Plan total: about ' + fmt(totalProtein) + 'g protein for ' +

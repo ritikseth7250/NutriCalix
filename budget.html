@@ -6,6 +6,7 @@
   <title>Budget Day Planner - NutriCalix</title>
   <meta name="description" content="NutriCalix Budget Day Planner - Your day's protein costed in rupees. A 100 g protein plan under Rs.150 from cheap Indian protein sources.">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
 </head>
 <body>
@@ -41,7 +42,6 @@
               <li><a href="calc.html" class="nav-link nav-drop-link">Show Your Work</a></li>
               <li><a href="privacy.html" class="nav-link nav-drop-link">Privacy</a></li>
               <li><a href="accuracy.html" class="nav-link nav-drop-link">Accuracy Report</a></li>
-              <li><a href="opensource.html" class="nav-link nav-drop-link">Open Source</a></li>
               <li><a href="scan.html#dashboard" class="nav-link nav-drop-link">Daily Dashboard</a></li>
             </ul>
           </li>
@@ -53,7 +53,7 @@
               <li><a href="canteen.html" class="nav-link nav-drop-link">Canteen Dashboard</a></li>
               <li><a href="exam.html" class="nav-link nav-drop-link">Exam Mode</a></li>
               <li><a href="hostel.html" class="nav-link nav-drop-link">Hostel Recipes</a></li>
-              <li><a href="vrat.html" class="nav-link nav-drop-link">Vrat Mode</a></li>
+              <li><a href="fasting.html" class="nav-link nav-drop-link">Fasting Mode</a></li>
               <li><a href="medical.html" class="nav-link nav-drop-link">Health Profiles</a></li>
             </ul>
           </li>
@@ -90,6 +90,7 @@
       <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Six cheap items, spread across the day. Totals are computed live from the price table below.</p>
       <div class="nx-thali-items" id="nxBudgetPlan"></div>
       <p id="nxBudgetPlanSummary" style="margin-top: 1rem; font-size: 0.95rem; color: #6ee7b7;"></p>
+      <p id="nxBudgetShortfall" class="nx-shortfall-flag" role="alert" hidden></p>
     </div>
 
     <div class="glass-card" style="margin-bottom: 1.5rem;">

@@ -139,7 +139,7 @@ const DEFAULT_DAILY_LOG = [
 
 const state = {
   currentImageData: null,
-  currentFoodKey: 'chicken-rice',
+  currentFoodKey: null,
   currentAnalysis: null,
   dailyLog: (typeof NutriCalixStore !== 'undefined')
     ? NutriCalixStore.loadLog()
@@ -163,8 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAnalyzeButton();
   initLogButton();
   initDashboard();
-
-  loadSampleFood('chicken-rice');
+  initUploadButton();
 });
 
 function initDropzone() {
@@ -264,6 +263,13 @@ function loadSampleFood(foodKey) {
   displayPreviewImage(food.svgThumb, `Selected Dish: ${food.name}`);
 }
 
+function initUploadButton() {
+  const uploadBtn = document.getElementById('uploadNowBtn');
+  const fileInput = document.getElementById('fileInput');
+  if (!uploadBtn || !fileInput) return;
+  uploadBtn.addEventListener('click', () => fileInput.click());
+}
+
 function initAnalyzeButton() {
   const analyzeBtn = document.getElementById('analyzeBtn');
   if (!analyzeBtn) return;
@@ -326,7 +332,12 @@ function runVisionAnalysis() {
         ]
       };
     } else {
-      resultData = FOOD_DATABASE[state.currentFoodKey] || FOOD_DATABASE['chicken-rice'];
+      resultData = FOOD_DATABASE[state.currentFoodKey];
+      if (!resultData) {
+        analyzeBtn.disabled = false;
+        showToast('Please upload a meal photo or select a dish preset first.');
+        return;
+      }
     }
 
     state.currentAnalysis = resultData;
@@ -338,7 +349,7 @@ function runVisionAnalysis() {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
       </svg>
-      <span>Analyze Food</span>
+      <span>Scan Now</span>
     `;
     if (previewWrapper) previewWrapper.classList.remove('scanning');
     if (aiStatusBox) aiStatusBox.classList.remove('visible');
